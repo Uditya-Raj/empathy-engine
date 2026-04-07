@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empathy Engine</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Empathy Engine <span class="mic-icon">&#127908;</span></h1>
+      <p class="subtitle">Transform text into emotionally expressive speech</p>
+    </header>
+
+    <main>
+      <div class="input-section">
+        <label for="text-input">Enter your text</label>
+        <textarea
+          id="text-input"
+          rows="5"
+          placeholder="Type something expressive... e.g. &quot;I'm so happy to see you!&quot;"
+          maxlength="5000"
+        ></textarea>
+        <div class="char-count"><span id="char-count">0</span> / 5000</div>
+        <button id="generate-btn" type="button">Generate Voice</button>
+      </div>
+
+      <div id="result-section" class="result-section hidden">
+        <div class="emotion-card" id="emotion-card">
+          <div class="emotion-header">
+            <span class="emotion-dot" id="emotion-dot"></span>
+            <span class="emotion-label" id="emotion-label"></span>
+          </div>
+          <div class="intensity-bar-container">
+            <span class="intensity-text">Intensity</span>
+            <div class="intensity-bar">
+              <div class="intensity-fill" id="intensity-fill"></div>
+            </div>
+            <span class="intensity-value" id="intensity-value"></span>
+          </div>
+          <div class="voice-params" id="voice-params"></div>
+        </div>
+
+        <div class="audio-section">
+          <audio id="audio-player" controls></audio>
+        </div>
+      </div>
+
+      <div id="error-message" class="error-message hidden"></div>
+    </main>
+
+    <footer>
+      <p>Empathy Engine &mdash; Offline TTS powered by VADER + pyttsx3</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
